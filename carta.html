@@ -672,8 +672,10 @@
   .pd-opt { font-size: 10.5px; letter-spacing: .1em; text-transform: none; color: var(--gold-muted); font-weight:400; }
   .pd-req { color: var(--gold); }
 
-  .pd-opciones { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-  .pd-opcion { position: relative; display: block; cursor: pointer; }
+  /* las dos opciones, siempre del mismo tamaño (aunque el texto de una ocupe dos líneas) */
+  .pd-opciones { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .pd-opcion { position: relative; display: flex; cursor: pointer; }
+  .pd-opcion span { flex: 1; }
   .pd-opcion input { position: absolute; top: 0; left: 0; width: 1px; height: 1px; margin: 0; opacity: 0; }
   .pd-opcion span {
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px;
