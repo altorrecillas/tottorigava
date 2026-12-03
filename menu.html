@@ -44,9 +44,9 @@
   .nav-links a.active { color: var(--gold); }
   .nav-links a.active::after { transform: scaleX(1); }
   .nav-cta {
-    font-size: 10px; letter-spacing: .25em; text-transform: uppercase;
+    font-size: 11px; letter-spacing: .25em; text-transform: uppercase;
     color: var(--black); background: var(--lamina); box-shadow: var(--relieve); padding: 12px 24px;
-    text-decoration: none; transition: background .3s, box-shadow .3s;
+    text-decoration: none; transition: background .3s, box-shadow .3s; font-weight:400;
   }
 
   /* HAMBURGER */
@@ -72,9 +72,9 @@
   }
   .mobile-menu .mobile-cta {
     margin-top: 32px; font-family: 'Montserrat', sans-serif;
-    font-size: 11px; letter-spacing: .25em; text-transform: uppercase;
+    font-size: 12px; letter-spacing: .25em; text-transform: uppercase;
     color: var(--black); background: var(--lamina); box-shadow: var(--relieve);
-    padding: 18px 48px; border-bottom: none; width: auto;
+    padding: 18px 48px; border-bottom: none; width: auto; font-weight:400;
   }
 
   /* PAGE HERO */
@@ -88,18 +88,23 @@
     background: radial-gradient(ellipse 70% 80% at 80% 50%, rgba(201,169,110,.04), transparent 70%);
     pointer-events: none;
   }
-  .page-hero-kanji {
-    position: absolute; right: 5%; top: 50%; transform: translateY(-50%);
-    font-family: 'Noto Serif JP', serif; font-size: clamp(100px,14vw,220px); font-weight: 200;
-    color: transparent; -webkit-text-stroke: 1px rgba(201,169,110,.1);
-    line-height: 1; writing-mode: vertical-rl; user-select: none;
-    animation: fadeInRight 2s ease .3s both;
+  /* Foto a la derecha de la cabecera: solo en ordenador (en tableta y móvil no se muestra) */
+  @media (min-width: 1025px) {
+    .page-hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 64px; align-items: center; }
   }
+  .page-hero-foto {
+    position: relative; z-index: 2; margin: 0; justify-self: end; width: 100%; max-width: 440px; aspect-ratio: 1 / 1;
+    overflow: hidden; border-radius: 12px; border: 1px solid rgba(201,169,110,.32);
+    box-shadow: 0 30px 60px -30px rgba(0,0,0,.9);
+    animation: fotoEntra 1.2s ease .4s both;
+  }
+  .page-hero-foto img { display: block; width: 100%; height: 100%; object-fit: cover; filter: brightness(.82) saturate(.8) contrast(1.05); }
+  @keyframes fotoEntra { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: none; } }
   .page-hero-content { position: relative; z-index: 2; max-width: 660px; }
   .page-tag {
     display: inline-flex; align-items: center; gap: 12px;
-    font-size: 10px; letter-spacing: .35em; text-transform: uppercase;
-    color: var(--gold); margin-bottom: 24px; animation: fadeInUp 1s ease .2s both;
+    font-size: 11px; letter-spacing: .28em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 24px; animation: fadeInUp 1s ease .2s both; font-weight:400;
   }
   .page-tag::before { content: ''; width: 40px; height: 1px; background: var(--gold); }
   .page-hero h1 {
@@ -108,16 +113,16 @@
     margin-bottom: 20px; animation: fadeInUp 1s ease .4s both;
   }
   .page-hero p {
-    font-size: 13.5px; line-height: 1.9; color: var(--cream-dim);
+    font-size: 15px; line-height: 1.9; color: var(--cream-dim);
     animation: fadeInUp 1s ease .6s both;
   }
 
   /* BACK LINK */
   .back-link {
     display: inline-flex; align-items: center; gap: 10px;
-    font-size: 10px; letter-spacing: .25em; text-transform: uppercase;
+    font-size: 11px; letter-spacing: .25em; text-transform: uppercase;
     color: var(--cream-dim); text-decoration: none; transition: color .3s;
-    margin-top: 32px; animation: fadeInUp 1s ease .7s both;
+    margin-top: 32px; animation: fadeInUp 1s ease .7s both; font-weight:400;
   }
   .back-link svg { transition: transform .3s; }
   .back-link:hover { color: var(--gold); }
@@ -148,9 +153,9 @@
   }
   .menu-header-left { flex: 1; }
   .section-label {
-    font-size: 9.5px; letter-spacing: .4em; text-transform: uppercase;
+    font-size: 11px; letter-spacing: .33em; text-transform: uppercase;
     color: var(--gold); margin-bottom: 16px;
-    display: flex; align-items: center; gap: 16px;
+    display: flex; align-items: center; gap: 16px; font-weight:400;
   }
   .menu-title {
     font-family: 'Cormorant Garamond', serif;
@@ -167,10 +172,10 @@
     align-self: flex-start; padding-top: 4px;
   }
   .menu-description {
-    font-size: 12px; letter-spacing: .12em; text-transform: uppercase;
+    font-size: 13px; letter-spacing: .12em; text-transform: uppercase;
     color: var(--cream-dim); margin-top: 20px; margin-bottom: 64px;
     padding-left: 40px; border-left: 1px solid rgba(201,169,110,.2);
-    line-height: 1.8;
+    line-height: 1.8; font-weight:400;
   }
 
   /* CURSO BLOCK */
@@ -193,9 +198,9 @@
     align-self: center;
   }
   .curso-note {
-    font-size: 10px; letter-spacing: .2em; text-transform: uppercase;
+    font-size: 11px; letter-spacing: .2em; text-transform: uppercase;
     color: var(--gold-muted); margin-bottom: 28px;
-    font-style: italic;
+    font-style: italic; font-weight:400;
   }
 
   /* DISH GRID */
@@ -237,9 +242,9 @@
   /* A ELEGIR badge */
   .elegir-badge {
     display: inline-block;
-    font-size: 8.5px; letter-spacing: .28em; text-transform: uppercase;
+    font-size: 10px; letter-spacing: .28em; text-transform: uppercase;
     color: var(--gold); border: 1px solid rgba(201,169,110,.3);
-    padding: 5px 10px; margin-bottom: 20px;
+    padding: 5px 10px; margin-bottom: 20px; font-weight:400;
   }
 
   /* FOOTER */
@@ -254,7 +259,6 @@
   }
 
   /* ANIMATIONS */
-  @keyframes fadeInRight{ from{opacity:0;transform:translateY(-50%) translateX(40px)} to{opacity:.4;transform:translateY(-50%) translateX(0)} }
 
   /* RESPONSIVE */
   @media(max-width:1024px){
@@ -263,7 +267,7 @@
     .hamburger { display: flex; }
     .mobile-menu { display: flex; }
     .page-hero { padding: 130px 24px 60px; }
-    .page-hero-kanji { display: none; }
+    .page-hero-foto { display: none; }
     .menu-section { padding: 72px 24px; }
     .divider-section { margin: 0 24px; }
     .menu-header { flex-direction: column; gap: 12px; }
@@ -274,6 +278,7 @@
   }
   @media(max-width:640px){
     .dish-grid { grid-template-columns: repeat(2, 1fr); }
+    .page-tag { letter-spacing: .2em; }
   }
   @media(max-width:380px){
     nav { padding: 16px; }
@@ -303,7 +308,7 @@
     .dish-num { font-size: 30px; }
     .dish-name { font-size: 16px; }
     .dish-price { font-size: 18px; }
-    .dish-desc { font-size: 10px; }
+    .dish-desc { font-size: 11.5px; font-weight:400; }
   }
 
   /* la tarjeta ahora sí hace algo al pulsarla */
@@ -340,7 +345,6 @@
 
 <!-- PAGE HERO -->
 <div class="page-hero">
-  <div class="page-hero-kanji">日替</div>
   <div class="page-hero-content">
     <div class="page-tag">Tottori Gavà · Gavà, Barcelona</div>
     <h1>Menú<br><em>del día</em></h1>
@@ -351,6 +355,7 @@
       Volver al inicio
     </a>
   </div>
+  <figure class="page-hero-foto"><img src="principal/restaurante.avif" alt="Comedor del restaurante" width="700" height="700" loading="lazy" decoding="async"></figure>
 </div>
 
 <!-- MENÚ 14,90 € -->
@@ -695,7 +700,7 @@
   <a href="tel:936388770"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 005 5L15 12l5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2z"/></svg><span>Llamar</span></a>
   <a class="ma-wa" href="carta.html#como-pedir" aria-label="Pedido online por WhatsApp"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 004.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0012.04 2zm0 1.67c2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 012.41 5.82c0 4.54-3.7 8.24-8.24 8.24a8.24 8.24 0 01-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 01-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24zm-2.5 4.1c-.16 0-.42.06-.64.3-.22.24-.85.83-.85 2.02s.87 2.34.99 2.5c.12.16 1.7 2.6 4.13 3.64.58.25 1.03.4 1.38.51.58.19 1.11.16 1.53.1.47-.07 1.43-.59 1.63-1.15.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28-.24-.12-1.43-.71-1.65-.79-.22-.08-.38-.12-.54.12-.16.24-.62.79-.76.95-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.19-.46-.39-.4-.54-.41h-.5z"/></svg><span>Pedir online</span></a>
   <a href="carta.html"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h7a2 2 0 012 2v14a2 2 0 00-2-2H4z"/><path d="M20 4h-7a2 2 0 00-2 2v14a2 2 0 012-2h7z"/></svg><span>Carta</span></a>
-  <a href="https://maps.google.com/?q=Calle+St.+Pere+37,Gav%C3%A0,Barcelona" target="_blank" rel="noopener"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg><span>Llegar</span></a>
+  <a href="https://maps.google.com/?q=Calle+Sant+Pere+37,Gav%C3%A0,Barcelona" target="_blank" rel="noopener"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg><span>Llegar</span></a>
 </div>
 
 </body>

@@ -29,9 +29,9 @@
   --surface: #16140f;
   --gold: #c9a96e;
   --gold-light: #e4c98a;
-  --gold-muted: #9a7f56;
+  --gold-muted: #b0966b;
   --cream: #f0e8d8;
-  --cream-dim: #a89878;
+  --cream-dim: #bcae92;
   --white: #faf6ef;
   --sello: #b5342c;
   --lamina: linear-gradient(135deg,#a8874d 0%,#e4c98a 30%,#c9a96e 48%,#f2e0b0 66%,#b8945a 100%);
@@ -59,9 +59,15 @@ nav.scrolled {
   padding: 18px 60px; border-bottom: 1px solid rgba(201,169,110,.1);
 }
 .nav-links { display: flex; gap: 44px; list-style: none; }
+.nav-logo, .nav-links a, .nav-cta { white-space: nowrap; }
+/* ordenadores de pantalla estrecha: el menú en una sola línea */
+@media (min-width: 1025px) and (max-width: 1300px) {
+  .nav-links { gap: 26px; }
+  #navbar { padding-left: 40px; padding-right: 40px; }
+}
 .nav-links a {
-  font-size: 10px; letter-spacing: .22em; text-transform: uppercase;
-  color: var(--cream-dim); text-decoration: none; transition: color .3s; position: relative;
+  font-size: 11px; letter-spacing: .22em; text-transform: uppercase;
+  color: var(--cream-dim); text-decoration: none; transition: color .3s; position: relative; font-weight:400;
 }
 .nav-links a::after {
   content: ''; position: absolute; bottom: -4px; left: 0; right: 0;
@@ -100,11 +106,11 @@ footer {
 }
 .footer-links { display: flex; gap: 28px; list-style: none; }
 .footer-links a {
-  font-size: 10px; letter-spacing: .2em; text-transform: uppercase;
-  color: var(--cream-dim); text-decoration: none; transition: color .3s;
+  font-size: 11px; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--cream-dim); text-decoration: none; transition: color .3s; font-weight:400;
 }
 .footer-links a:hover { color: var(--gold); }
-.footer-copy { font-size: 10px; color: var(--gold-muted); letter-spacing: .1em; }
+.footer-copy { font-size: 11px; color: var(--gold-muted); letter-spacing: .1em; font-weight:400; }
 
 /* ANIMATIONS */
 @keyframes fadeInUp   { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
@@ -157,9 +163,9 @@ html { scrollbar-color: #3a3126 var(--black); }
 .open-status {
   display: inline-flex; align-items: center; gap: 7px;
   font-family: 'Montserrat', sans-serif;
-  font-size: 9px; letter-spacing: .22em; text-transform: uppercase;
+  font-size: 10.5px; letter-spacing: .22em; text-transform: uppercase;
   padding: 5px 11px; border: 1px solid rgba(201,169,110,.28);
-  color: var(--cream-dim); white-space: nowrap; vertical-align: middle;
+  color: var(--cream-dim); white-space: nowrap; vertical-align: middle; font-weight:400;
 }
 .open-status::before {
   content: ''; width: 6px; height: 6px; border-radius: 50%;
@@ -185,15 +191,19 @@ html { scrollbar-color: #3a3126 var(--black); }
   .mobile-actions a {
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
     padding: 10px 4px 11px; text-decoration: none; min-height: 58px;
-    font-size: 8.5px; letter-spacing: .16em; text-transform: uppercase;
+    font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase;
     color: var(--cream-dim); transition: color .25s, background .25s;
-    -webkit-tap-highlight-color: transparent;
+    -webkit-tap-highlight-color: transparent; font-weight:400;
   }
   .mobile-actions a + a { box-shadow: inset 1px 0 0 rgba(201,169,110,.1); }
   .mobile-actions a svg { color: var(--gold); transition: transform .25s; }
   .mobile-actions a:active { background: rgba(201,169,110,.12); color: var(--gold-light); }
   .mobile-actions a:active svg { transform: scale(.88); }
   .ma-wa svg { color: #6fbf7a; }
+}
+/* móviles estrechos: «Pedir online» sin partirse */
+@media (max-width: 380px) {
+  .mobile-actions a { font-size: 9px; letter-spacing: .04em; white-space: nowrap; }
 }
 
 
@@ -233,8 +243,8 @@ html { scrollbar-color: #3a3126 var(--black); }
   font-size: clamp(22px, 5vw, 32px); font-weight: 400; color: var(--white); line-height: 1.15;
 }
 .lb-desc {
-  display: block; font-size: 11.5px; line-height: 1.7; color: var(--cream-dim);
-  margin-top: 10px; max-width: 460px; margin-left: auto; margin-right: auto;
+  display: block; font-size: 13px; line-height: 1.7; color: var(--cream-dim);
+  margin-top: 10px; max-width: 460px; margin-left: auto; margin-right: auto; font-weight:400;
 }
 .lb-desc:empty { display: none; }
 .lb-price {
@@ -256,11 +266,11 @@ html { scrollbar-color: #3a3126 var(--black); }
 .lb-next  { right: 20px; top: 50%; margin-top: -23px; }
 .lb-counter {
   position: absolute; top: 28px; left: 50%; transform: translateX(-50%);
-  font-size: 9.5px; letter-spacing: .28em; text-transform: uppercase; color: var(--gold-muted);
+  font-size: 11px; letter-spacing: .28em; text-transform: uppercase; color: var(--gold-muted); font-weight:400;
 }
 .lb-hint {
   position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%);
-  font-size: 8.5px; letter-spacing: .24em; text-transform: uppercase; color: rgba(122,98,64,.7);
+  font-size: 10px; letter-spacing: .24em; text-transform: uppercase; color: rgba(122,98,64,.7); font-weight:400;
 }
 
 /* la tarjeta ahora sí hace algo al pulsarla */

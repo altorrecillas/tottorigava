@@ -178,12 +178,13 @@ function horarioGrupos() {
   return grupos;
 }
 // «Lunes: cerrado», «Mar–Jue & Dom: 12:00–16:00 & 19:00–23:00», …
+// (\u2060 junto a cada guion: «19:00–23:00» no se parte en dos líneas)
 function horarioLineas() {
   return horarioGrupos().map(g => {
     const unDia = g.seguidos.length === 1 && g.seguidos[0].dias.length === 1;
     const dias = unDia ? DIAS[g.seguidos[0].dias[0]].replace(/^./, c => c.toUpperCase())
-      : g.seguidos.map(s => DIAS_CORTO[s.dias[0]] + (s.dias.length > 1 ? '–' + DIAS_CORTO[s.dias[s.dias.length - 1]] : '')).join(' & ');
-    const horas = g.tramos.length ? g.tramos.map(([a, b]) => hhmm(a) + '–' + hhmm(b, true)).join(' & ') : 'cerrado';
+      : g.seguidos.map(s => DIAS_CORTO[s.dias[0]] + (s.dias.length > 1 ? '\u2060–\u2060' + DIAS_CORTO[s.dias[s.dias.length - 1]] : '')).join(' & ');
+    const horas = g.tramos.length ? g.tramos.map(([a, b]) => hhmm(a) + '\u2060–\u2060' + hhmm(b, true)).join(' & ') : 'cerrado';
     return dias + ': ' + horas;
   });
 }
