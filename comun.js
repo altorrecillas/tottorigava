@@ -87,7 +87,9 @@ if (navbar && !navbar.hasAttribute('data-fija')) {
 
 /* ── Modo oscuro / modo blanco ──
    El blanco es el de los colores de la casa (blanco, rojo y negro): está en comun.css, bajo html[data-tema="blanco"].
-   Lo que elige la visita se guarda en su navegador, y un guion del <head> de cada página lo pone antes de pintar. */
+   Lo que elige la visita se guarda en su navegador, y un guion del <head> de cada página lo pone antes de pintar.
+   Los botones de descargar la carta (los enlaces con data-carta-pdf) bajan la carta en PDF del mismo diseño que se
+   está viendo: carta_tottori.pdf en el oscuro y carta_tottori_blanco.pdf en el blanco (sin JS, siempre la oscura). */
 const temaBtn = document.getElementById('temaBtn');
 function ponerTema(blanco, guardar) {
   const raiz = document.documentElement;
@@ -98,6 +100,7 @@ function ponerTema(blanco, guardar) {
     temaBtn.setAttribute('aria-label', blanco ? 'Cambiar a modo oscuro' : 'Cambiar a modo blanco');
     temaBtn.title = blanco ? 'Modo oscuro' : 'Modo blanco';
   }
+  document.querySelectorAll('a[data-carta-pdf]').forEach(a => a.setAttribute('href', blanco ? 'carta_tottori_blanco.pdf' : 'carta_tottori.pdf'));
   if (guardar) { try { localStorage.setItem('tema', blanco ? 'blanco' : 'oscuro'); } catch (e) {} }
 }
 ponerTema(document.documentElement.getAttribute('data-tema') === 'blanco', false);
