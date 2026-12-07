@@ -185,11 +185,14 @@ html { scrollbar-color: #3a3126 var(--black); }
   font-family: 'Montserrat', sans-serif;
   font-size: 11px; letter-spacing: .2em; text-transform: uppercase;
   padding: 5px 11px; border: 1px solid rgba(var(--gold-rgb),.28);
-  color: var(--cream-dim); white-space: nowrap; vertical-align: middle; font-weight:400;
+  color: var(--cream-dim); vertical-align: middle; font-weight:400;
+  /* Puede partirse en dos renglones: «Cerrado · abre el miércoles a las 12:00» no cabe en un móvil en uno, y
+     sin partirse ensanchaba la página entera (había que deslizar de lado y el menú de arriba quedaba fuera) */
+  max-width: 100%; line-height: 1.5; text-wrap: balance;
 }
 .open-status::before {
   content: ''; width: 6px; height: 6px; border-radius: 50%;
-  background: var(--gold-muted); flex-shrink: 0;
+  background: var(--gold-muted); flex-shrink: 0; align-self: center;
 }
 .open-status.is-open { color: #9fd0a4; border-color: rgba(120,190,130,.3); }
 .open-status.is-open::before { background: #6fbf7a; box-shadow: 0 0 0 3px rgba(111,191,122,.18); animation: pulseDot 2.4s ease-in-out infinite; }
@@ -348,6 +351,12 @@ html[data-tema="blanco"] .tema-btn .i-luna { display: block; }
 @media(max-width:1024px){
   .nav-fin { gap: 2px; }
   .tema-btn { width: 44px; height: 44px; border-color: transparent; }
+}
+/* Móviles muy estrechos (los plegables cerrados, unos 280 px): el logotipo se encoge un poco para que quepan
+   a su lado el botón de modo y el del menú sin que la barra se salga de la pantalla */
+@media(max-width:340px){
+  #navbar .nav-logo { font-size: 9px; letter-spacing: .2em; }
+  #navbar .nav-logo span { font-size: 19px; letter-spacing: .12em; }
 }
 
 /* ══ MODO BLANCO: los colores de la casa (blanco, rojo y negro) ═══════════════════════════════
